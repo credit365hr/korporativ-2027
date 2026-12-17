@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Венецианский маскарад · Новогодний корпоратив</title>
+<meta name="claude:search" content="Страница-приглашение на новогодний корпоратив в стиле венецианского маскарада для сотрудников трёх компаний. Сотрудник заполняет форму подтверждения участия: ФИО, должность, отдел, город и компания. Бордово-золотое оформление с маской и золотыми искрами, блок администратора для скачивания списка гостей. RSVP-форма, лендинг мероприятия.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ НАСТРОЙКИ ============ */
+  :root{
+    --wine-900:#1d0306;
+    --wine-800:#2c060b;
+    --wine-700:#43090f;
+    --wine-600:#5e0f17;
+    --wine-500:#7a1620;
+    --gold:#e3bd6d;
+    --gold-light:#f6dc9c;
+    --gold-dark:#a9803a;
+    --cream:#f8ecd4;
+    --text:#f3e5c8;
+    --muted:#c9a98a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:"Montserrat",system-ui,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(1200px 600px at 75% -10%, rgba(160,30,40,.55), transparent 60%),
+      radial-gradient(900px 600px at -10% 40%, rgba(120,18,28,.55), transparent 60%),
+      linear-gradient(180deg,var(--wine-800) 0%,var(--wine-900) 100%);
+    overflow-x:hidden;
+    position:relative;
+  }
+  /* бархатные шторы по краям */
+  body::before,body::after{
+    content:"";position:fixed;top:0;bottom:0;width:90px;z-index:0;pointer-events:none;
+    background:repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 10px,rgba(140,20,30,.25) 10px 22px,rgba(0,0,0,.3) 22px 30px);
+    opacity:.55;
+  }
+  body::before{left:0;mask-image:linear-gradient(90deg,#000,transparent);-webkit-mask-image:linear-gradient(90deg,#000,transparent)}
+  body::after{right:0;mask-image:linear-gradient(270deg,#000,transparent);-webkit-mask-image:linear-gradient(270deg,#000,transparent)}
+
+  .gold-text{
+    background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 45%,var(--gold-dark) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+
+  /* золотые искры */
+  #sparkles{position:fixed;inset:0;pointer-events:none;z-index:1}
+  .spark{position:absolute;top:-10px;border-radius:50%;background:radial-gradient(circle,#fff6d8 0%,var(--gold) 45%,transparent 70%);animation:fall linear infinite;opacity:.8}
+  @keyframes fall{to{transform:translate3d(var(--dx),110vh,0)}}
+
+  /* верхняя полоса */
+  .topbar{background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-dark));color:var(--wine-900);font-size:12.5px;font-weight:700;letter-spacing:.04em;position:relative;z-index:3}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:36px}
+
+  /* шапка */
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:20px;padding-bottom:20px;border-bottom:1px solid rgba(227,189,109,.28)}
+  .logos{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .logo-card{height:40px;display:flex;align-items:center;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+  .logo-card + .logo-card{padding-left:22px;border-left:1px solid rgba(227,189,109,.4)}
+  .logo-card img{height:100%;width:auto;display:block}
+  .logo-card.c365{height:46px}
+  .logo-card.bee{height:36px}
+  .header-label{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--gold);text-align:right;line-height:1.15}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;padding:46px 0 64px;align-items:start}
+  .tagline{font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  .tagline span{color:var(--muted);margin:0 6px}
+  h1{font-family:"Playfair Display",serif;font-weight:600;font-size:60px;line-height:1.05;margin:16px 0 22px}
+  h1 small{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:28px;letter-spacing:.02em;color:var(--cream);margin-bottom:6px}
+  .lead{font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.5;color:var(--cream);max-width:560px}
+  .lead + .lead{margin-top:14px}
+  .lead b{font-weight:700;color:var(--gold-light)}
+  .divider{display:flex;align-items:center;gap:12px;color:var(--gold);margin:26px 0;max-width:560px}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+  .info{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:600px;border:1px solid rgba(227,189,109,.55);border-radius:16px;background:linear-gradient(180deg,rgba(255,220,150,.08),rgba(255,220,150,.02));position:relative}
+  .info::before{content:"";position:absolute;inset:5px;border:1px solid rgba(227,189,109,.22);border-radius:12px;pointer-events:none}
+  .info-item{padding:18px 20px}
+  .info-item + .info-item{border-left:1px solid rgba(227,189,109,.25)}
+  .info-item .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .info-item .v{font-family:"Playfair Display",serif;font-size:26px;font-weight:600;margin-top:4px}
+  .place{grid-column:1/-1;border-top:1px solid rgba(227,189,109,.25);border-left:none!important}
+  .place .v{font-size:22px}
+  .place .addr{font-family:"Cormorant Garamond",serif;font-size:18px;color:var(--cream);margin-top:2px}
+  .dress{margin-top:22px;max-width:600px;display:flex;gap:14px;align-items:flex-start}
+  .dress-badge{flex:none;border:1px solid var(--gold);color:var(--gold);border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.2em;padding:7px 14px;text-transform:uppercase}
+  .dress p{font-family:"Cormorant Garamond",serif;font-size:18.5px;line-height:1.4;color:var(--cream)}
+
+  /* форма */
+  .card{
+    position:relative;border-radius:22px;padding:34px 30px 30px;
+    background:linear-gradient(160deg,var(--wine-500) 0%,var(--wine-600) 45%,var(--wine-700) 100%);
+    box-shadow:0 0 0 1px var(--gold-dark),0 0 0 6px rgba(0,0,0,.25),0 0 0 7px rgba(227,189,109,.45),0 30px 60px rgba(0,0,0,.55);
+  }
+  .corner{position:absolute;width:34px;height:34px;border-color:var(--gold);border-style:solid;opacity:.9}
+  .corner.tl{top:10px;left:10px;border-width:2px 0 0 2px;border-top-left-radius:10px}
+  .corner.tr{top:10px;right:10px;border-width:2px 2px 0 0;border-top-right-radius:10px}
+  .corner.bl{bottom:10px;left:10px;border-width:0 0 2px 2px;border-bottom-left-radius:10px}
+  .corner.br{bottom:10px;right:10px;border-width:0 2px 2px 0;border-bottom-right-radius:10px}
+  .mask{display:block;margin:0 auto 6px;width:120px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+  .card h2{font-family:"Playfair Display",serif;font-weight:600;font-size:30px;text-align:center}
+  .card .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;line-height:1.4;text-align:center;color:var(--cream);margin:8px 0 22px}
+  label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light);margin:14px 0 7px}
+  input,select{
+    width:100%;height:48px;border-radius:12px;border:1px solid rgba(227,189,109,.55);
+    background:rgba(255,245,225,.96);color:#2a0a0d;font:500 15px "Montserrat",sans-serif;padding:0 15px;outline:none;transition:box-shadow .2s,border-color .2s;
+  }
+  select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#7a1620 50%),linear-gradient(135deg,#7a1620 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat}
+  input::placeholder{color:#9b7e73}
+  input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(227,189,109,.3)}
+  .btn{
+    width:100%;height:52px;margin-top:22px;border:none;border-radius:12px;cursor:pointer;
+    font:700 15px "Montserrat",sans-serif;letter-spacing:.06em;color:var(--wine-900);
+    background:linear-gradient(180deg,var(--gold-light),var(--gold) 55%,var(--gold-dark));
+    box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .15s,filter .15s;
+  }
+  .btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  .btn:disabled{opacity:.65;cursor:wait;transform:none}
+  .msg{margin-top:14px;font-size:14px;font-weight:600;text-align:center;min-height:20px}
+  .msg.ok{color:#bff0c4}.msg.err{color:#ffd1c2}
+  .success{display:none;text-align:center;padding:10px 0}
+  .success h3{font-family:"Playfair Display",serif;font-size:28px;margin:6px 0 10px}
+  .success p{font-family:"Cormorant Garamond",serif;font-size:19px;line-height:1.45;color:var(--cream)}
+  .success .again{margin-top:18px;background:none;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:9px 18px;font:600 13px "Montserrat";cursor:pointer}
+
+  /* админ-блок */
+  .admin{background:rgba(0,0,0,.28);border-top:1px solid rgba(227,189,109,.25);position:relative;z-index:2}
+  .admin .wrap{padding-top:28px;padding-bottom:28px}
+  .admin .ttl{font-size:13px;font-weight:600;color:var(--muted)}
+  .admin-row{display:flex;gap:10px;margin-top:12px;max-width:470px}
+  .admin-row input{height:44px;background:rgba(255,245,225,.92)}
+  .admin-row button{flex:none;height:44px;padding:0 18px;border:none;border-radius:12px;cursor:pointer;font:700 14px "Montserrat";color:var(--wine-900);background:linear-gradient(180deg,var(--gold-light),var(--gold))}
+  .admin .msg{text-align:left;font-size:13px}
+  footer{position:relative;z-index:2;font-size:12px;color:var(--muted)}
+  footer .wrap{padding-top:18px;padding-bottom:22px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  footer i{font-family:"Cormorant Garamond",serif;font-size:16px;color:var(--gold)}
+
+  @media (max-width:960px){
+    .hero{grid-template-columns:1fr;gap:36px;padding-top:30px}
+    h1{font-size:44px}
+    header .wrap{flex-direction:column;align-items:flex-start}
+    .header-label{text-align:left}
+    body::before,body::after{width:30px}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 18px}
+    h1{font-size:36px} h1 small{font-size:22px}
+    .info{grid-template-columns:1fr 1fr}
+    .info-item:nth-child(3){border-left:none;border-top:1px solid rgba(227,189,109,.25);grid-column:1/-1}
+    .logo-card{height:24px}.logo-card.c365{height:28px}.logo-card.bee{height:22px}.logos{gap:12px;flex-wrap:nowrap}.logo-card + .logo-card{padding-left:12px}
+    .topbar .wrap{font-size:11px}
+    .admin-row{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<div id="sparkles"></div>
+
+<div class="topbar"><div class="wrap">
+  <span>Для сотрудников Credit365 · OneCredit · BeeCredit</span>
+  <span>27.12 · 17:00</span>
+</div></div>
+
+<header><div class="wrap">
+  <div class="logos">
+    <div class="logo-card c365"><img src="data:image/png;base64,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" alt="Credit365"></div>
+    <div class="logo-card"><img src="data:image/png;base64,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" alt="OneCredit"></div>
+    <div class="logo-card bee"><img src="data:image/png;base64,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" alt="BeeCredit"></div>
+  </div>
+  <div class="header-label">Новогодний<br>корпоратив 2027</div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="tagline">Маскарад<span>·</span>Музыка<span>·</span>Сюрпризы</div>
+      <h1><small>Новогоднее приглашение</small><span class="gold-text">Венецианский маскарад</span></h1>
+
+      <p class="lead">Дорогие коллеги! Приглашаем вас на самый яркий и долгожданный вечер уходящего года — <b>Новогодний корпоратив</b> в стиле <b>«Венецианский маскарад»</b>.</p>
+      <p class="lead">Вместе подведём итоги 2026 года и встретим 2027-й в атмосфере загадочной Венеции, элегантности и праздничного волшебства. Вас ждут <b>выступления, музыка, танцы и сюрпризы</b>!</p>
+
+      <div class="divider">✦</div>
+
+      <div class="info">
+        <div class="info-item"><div class="k">Дата</div><div class="v gold-text">27 декабря</div></div>
+        <div class="info-item"><div class="k">Сбор гостей</div><div class="v gold-text">17:00</div></div>
+        <div class="info-item"><div class="k">Начало</div><div class="v gold-text">18:00</div></div>
+        <div class="info-item place">
+          <div class="k">Место</div>
+          <div class="v gold-text">Svetlana Modern Cuisine</div>
+          <div class="addr">БЦ Kaisar Plaza, 9 этаж · г. Алматы, ул. Желтоксан, 115</div>
+        </div>
+      </div>
+
+      <div class="dress">
+        <span class="dress-badge">Дресс-код</span>
+        <p>Классический или коктейльный стиль. Элементы венецианского маскарада приветствуются, маски — по желанию.</p>
+      </div>
+    </div>
+
+    <aside class="card" id="card">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+
+      <svg class="mask" viewBox="0 0 200 90" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f8e2a8"/><stop offset=".5" stop-color="#e0b562"/><stop offset="1" stop-color="#9b722f"/>
+          </linearGradient>
+        </defs>
+        <path d="M100 30 C80 8 40 4 12 18 C6 22 6 30 10 36 C22 62 52 80 78 70 C90 66 95 56 100 50 C105 56 110 66 122 70 C148 80 178 62 190 36 C194 30 194 22 188 18 C160 4 120 8 100 30Z" fill="url(#g)"/>
+        <path d="M44 38 C54 28 72 30 80 42 C70 50 54 50 44 38Z M156 38 C146 28 128 30 120 42 C130 50 146 50 156 38Z" fill="#3a070c"/>
+        <circle cx="100" cy="24" r="6" fill="#8e1420" stroke="#f8e2a8" stroke-width="2"/>
+        <path d="M20 24 C30 18 40 16 52 17 M180 24 C170 18 160 16 148 17" stroke="#7a5420" stroke-width="1.5" fill="none" opacity=".6"/>
+      </svg>
+
+      <div id="formBox">
+        <h2 class="gold-text">Подтвердите участие</h2>
+        <p class="sub">Если вы будете на новогоднем корпоративе 27 декабря, заполните, пожалуйста, форму ниже.</p>
+        <form id="rsvp" novalidate>
+          <label for="fio">ФИО</label>
+          <input id="fio" name="fio" autocomplete="name" required>
+          <label for="position">Должность</label>
+          <input id="position" name="position" placeholder="Специалист по взысканию" required>
+          <label for="department">Отдел</label>
+          <input id="department" name="department" placeholder="Отдел взыскания" required>
+          <label for="city">Город / страна</label>
+          <select id="city" name="city" required>
+            <option value="" selected disabled>Выберите город</option>
+            <option>Алматы</option>
+            <option>Астана</option>
+            <option>Шымкент</option>
+            <option>Павлодар</option>
+            <option>Минск</option>
+            <option>Варшава</option>
+            <option>Грузия</option>
+          </select>
+          <label for="company">Компания</label>
+          <select id="company" name="company" required>
+            <option value="" selected disabled>Выберите компанию</option>
+            <option>Credit365</option>
+            <option>OneCredit</option>
+            <option>BeeCredit</option>
+          </select>
+          <button class="btn" type="submit" id="sendBtn">Подтвердить участие</button>
+          <div class="msg" id="formMsg"></div>
+        </form>
+      </div>
+
+      <div class="success" id="successBox">
+        <h3 class="gold-text">Спасибо!</h3>
+        <p id="successText">Ваше участие подтверждено. Ждём вас 27 декабря в 17:00 — до встречи за масками!</p>
+        <button class="again" id="againBtn" type="button">Отметить ещё одного коллегу</button>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<section class="admin"><div class="wrap">
+  <div class="ttl">🔒 Для администратора: скачать список участников</div>
+  <div class="admin-row">
+    <input type="password" id="adminPass" placeholder="Пароль администратора">
+    <button type="button" id="dlBtn">Скачать список</button>
+  </div>
+  <div class="msg" id="adminMsg"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© Credit365 · OneCredit · BeeCredit · HR-департамент · Внутренняя страница для сотрудников</span>
+  <i>До встречи за масками!</i>
+</div></footer>
+
+<script>
+/* =====================================================================
+   ВСТАВЬТЕ СЮДА ССЫЛКУ ВЕБ-ПРИЛОЖЕНИЯ GOOGLE APPS SCRIPT
+   (Развертывание → Веб-приложение → URL, заканчивается на /exec)
+   ===================================================================== */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbze8S8Kuec_ci7Ui0Jcyh-kNPjN9OUIMQMNb_3mNSjwdT1e7jY3VZ8qZreCtxgBIGb5-g/exec";
+
+/* ---------- золотые искры ---------- */
+(function(){
+  const box=document.getElementById('sparkles');
+  const n = window.innerWidth < 600 ? 22 : 45;
+  for(let i=0;i<n;i++){
+    const s=document.createElement('i'); s.className='spark';
+    const size=2+Math.random()*4;
+    s.style.cssText=`left:${Math.random()*100}vw;width:${size}px;height:${size}px;`+
+      `animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*20}s;--dx:${(Math.random()*80-40)}px;opacity:${.35+Math.random()*.55}`;
+    box.appendChild(s);
+  }
+})();
+
+const configured = () => SCRIPT_URL && SCRIPT_URL.startsWith("https://script.google.com/");
+
+/* ---------- отправка формы ---------- */
+const form=document.getElementById('rsvp'), msg=document.getElementById('formMsg'), btn=document.getElementById('sendBtn');
+form.addEventListener('submit', async e=>{
+  e.preventDefault();
+  const fio=form.fio.value.trim().replace(/\s+/g,' ');
+  const position=form.position.value.trim();
+  const department=form.department.value.trim();
+  const city=form.city.value;
+  const company=form.company.value;
+  msg.className='msg';
+  if(fio.split(' ').length<2){ msg.className='msg err'; msg.textContent='Укажите фамилию и имя полностью.'; return; }
+  if(!position){ msg.className='msg err'; msg.textContent='Укажите должность.'; return; }
+  if(!department){ msg.className='msg err'; msg.textContent='Укажите отдел.'; return; }
+  if(!city){ msg.className='msg err'; msg.textContent='Выберите город / страну.'; return; }
+  if(!company){ msg.className='msg err'; msg.textContent='Выберите компанию.'; return; }
+  if(!configured()){ msg.className='msg err'; msg.textContent='Форма ещё не подключена к Google Таблице (нет ссылки на скрипт).'; return; }
+
+  btn.disabled=true; btn.textContent='Отправляем…';
+  const body=new URLSearchParams({fio,position,department,city,company});
+  try{
+    let data=null;
+    try{
+      const r=await fetch(SCRIPT_URL,{method:'POST',body});
+      data=await r.json();
+    }catch(err){
+      // запасной вариант, если браузер не дал прочитать ответ
+      await fetch(SCRIPT_URL,{method:'POST',body,mode:'no-cors'});
+      data={status:'ok'};
+    }
+    if(data.status==='ok' || data.status==='duplicate'){
+      document.getElementById('successText').textContent =
+        (data.status==='duplicate' ? `${fio}, вы уже в списке гостей. ` : `${fio}, ваше участие подтверждено. `) +
+        'Ждём вас 27 декабря в 17:00 в Svetlana Modern Cuisine — до встречи за масками!';
+      document.getElementById('formBox').style.display='none';
+      document.getElementById('successBox').style.display='block';
+      form.reset();
+    }else{
+      throw new Error(data.message||'Ошибка');
+    }
+  }catch(err){
+    msg.className='msg err'; msg.textContent='Не удалось отправить. Проверьте интернет и попробуйте ещё раз.';
+  }finally{
+    btn.disabled=false; btn.textContent='Подтвердить участие';
+  }
+});
+document.getElementById('againBtn').onclick=()=>{
+  document.getElementById('successBox').style.display='none';
+  document.getElementById('formBox').style.display='block';
+  msg.textContent='';
+};
+
+/* ---------- скачать список (Excel) ---------- */
+document.getElementById('dlBtn').addEventListener('click', async ()=>{
+  const am=document.getElementById('adminMsg'), pass=document.getElementById('adminPass').value;
+  am.className='msg';
+  if(!configured()){ am.className='msg err'; am.textContent='Не указана ссылка на скрипт (SCRIPT_URL).'; return; }
+  if(!pass){ am.className='msg err'; am.textContent='Введите пароль.'; return; }
+  am.textContent='Загружаем…';
+  try{
+    const r=await fetch(SCRIPT_URL+'?action=list&password='+encodeURIComponent(pass));
+    const data=await r.json();
+    if(data.status!=='ok') throw new Error(data.message||'Неверный пароль');
+    const rows=data.rows;              // первая строка — заголовки
+    const name='Участники_корпоратив_27.12.2026.xlsx';
+    if(window.XLSX){
+      const ws=XLSX.utils.aoa_to_sheet(rows);
+      ws['!cols']=[{wch:5},{wch:18},{wch:38},{wch:30},{wch:28},{wch:16},{wch:14}];
+      const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Участники');
+      XLSX.writeFile(wb,name);
+    }else{
+      const csv='\uFEFF'+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';')).join('\r\n');
+      const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+      a.download=name.replace('.xlsx','.csv'); a.click();
+    }
+    am.className='msg ok'; am.textContent=`Готово: скачано записей — ${rows.length-1}.`;
+  }catch(err){
+    am.className='msg err'; am.textContent= err.message==='Неверный пароль' ? 'Неверный пароль.' : 'Ошибка: '+err.message;
+  }
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+</body>
+</html>
